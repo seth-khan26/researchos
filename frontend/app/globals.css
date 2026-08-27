@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --sidebar-width: 280px;
+    --evidence-width: 320px;
+  }
+
+  body {
+    @apply bg-gray-950 text-gray-100 antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-700 rounded-full;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-gray-900 border-r border-gray-800 overflow-y-auto;
+  }
+
+  .btn-primary {
+    @apply bg-brand-500 hover:bg-brand-600 text-white font-medium px-4 py-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-gray-800 text-gray-400 hover:text-gray-100 px-3 py-2 rounded-lg transition-colors;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+
+  .badge-running {
+    @apply badge bg-yellow-500/20 text-yellow-400;
+  }
+
+  .badge-completed {
+    @apply badge bg-green-500/20 text-green-400;
+  }
+
+  .badge-pending {
+    @apply badge bg-gray-700 text-gray-400;
+  }
+
+  .badge-failed {
+    @apply badge bg-red-500/20 text-red-400;
+  }
+
+  .agent-card {
+    @apply bg-gray-800/60 border border-gray-700/50 rounded-lg p-3;
+  }
+}
+
+/* Markdown report styles */
+.report-content h1 { @apply text-2xl font-bold text-gray-100 mt-8 mb-4; }
+.report-content h2 { @apply text-xl font-semibold text-gray-200 mt-6 mb-3 border-b border-gray-700 pb-2; }
+.report-content h3 { @apply text-lg font-medium text-gray-200 mt-4 mb-2; }
+.report-content p  { @apply text-gray-300 leading-relaxed mb-4; }
+.report-content ul { @apply list-disc list-inside text-gray-300 space-y-1 mb-4; }
+.report-content ol { @apply list-decimal list-inside text-gray-300 space-y-1 mb-4; }
+.report-content li { @apply text-gray-300; }
+.report-content code { @apply bg-gray-800 text-brand-400 px-1 py-0.5 rounded text-sm; }
+.report-content pre  { @apply bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4; }
+.report-content blockquote { @apply border-l-4 border-brand-500 pl-4 text-gray-400 italic mb-4; }
+.report-content strong { @apply text-gray-200 font-semibold; }
+.report-content a { @apply text-brand-400 hover:underline; }
